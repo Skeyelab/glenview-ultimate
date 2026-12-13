@@ -164,6 +164,10 @@ The site uses [Umami Analytics](https://umami.is/) for privacy-focused analytics
 
 Analytics events are tracked via `window.umami?.track()` calls throughout the application.
 
+PostHog (`lib/posthog.ts`, the "Owned Sites" project) also counts page views, so a weekly search job can see visits
+from AI answer engines. Page views only: no cookies or local storage, no autocapture, no session recordings and no
+person profiles.
+
 ## Testing
 
 See [TESTING.md](./TESTING.md) for detailed testing documentation.
