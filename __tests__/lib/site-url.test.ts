@@ -26,4 +26,11 @@ describe('getSiteUrl', () => {
     process.env.NEXT_PUBLIC_SITE_URL = '  '
     expect(getSiteUrl()).toBe('https://glenview-ultimate.org')
   })
+
+  // metadataBase does new URL(getSiteUrl()) at module load; a value without a
+  // scheme would throw there and take every page down.
+  it('falls back to the default when NEXT_PUBLIC_SITE_URL is not an http(s) URL', () => {
+    process.env.NEXT_PUBLIC_SITE_URL = 'glenview-ultimate.org'
+    expect(getSiteUrl()).toBe('https://glenview-ultimate.org')
+  })
 })

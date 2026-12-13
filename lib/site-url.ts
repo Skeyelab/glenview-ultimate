@@ -9,7 +9,8 @@
 export const SITE_URL_DEFAULT = "https://glenview-ultimate.org";
 
 export function getSiteUrl(): string {
-  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  const url = fromEnv !== undefined && fromEnv !== "" ? fromEnv : SITE_URL_DEFAULT;
-  return url.replace(/\/+$/, "");
+  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") ?? "";
+  // A value that isn't an absolute http(s) URL would make `new URL()` in the
+  // root layout's metadataBase throw on every page, so ignore it.
+  return /^https?:\/\/[^/]+/.test(fromEnv) ? fromEnv : SITE_URL_DEFAULT;
 }
