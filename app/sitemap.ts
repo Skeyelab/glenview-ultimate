@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getNewsList } from "@/lib/directus";
-
-const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.glenview-ultimate.org").replace(/\/+$/, "");
+import { getSiteUrl } from "@/lib/site-url";
 
 const STATIC_PATHS: Array<{ path: string; changeFrequency?: MetadataRoute.Sitemap[number]["changeFrequency"]; priority?: number }> = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
@@ -13,8 +12,9 @@ const STATIC_PATHS: Array<{ path: string; changeFrequency?: MetadataRoute.Sitema
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const baseUrl = getSiteUrl();
   const staticEntries: MetadataRoute.Sitemap = STATIC_PATHS.map(({ path, changeFrequency, priority }) => ({
-    url: `${BASE_URL}${path}`,
+    url: `${baseUrl}${path}`,
     lastModified: new Date(),
     changeFrequency,
     priority,
@@ -22,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const newsPosts = await getNewsList(100);
   const newsEntries: MetadataRoute.Sitemap = newsPosts.map((post) => ({
-    url: `${BASE_URL}/news/${post.slug}`,
+    url: `${baseUrl}/news/${post.slug}`,
     lastModified: post.published_at ? new Date(post.published_at) : undefined,
     changeFrequency: "monthly",
     priority: 0.6,

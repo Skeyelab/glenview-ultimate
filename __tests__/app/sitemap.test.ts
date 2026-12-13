@@ -172,8 +172,9 @@ describe('sitemap', () => {
 
     const result = await sitemap();
 
-    // Should use default URL
-    expect(result[0]?.url).toContain('https://www.glenview-ultimate.org');
+    // Should use the bare domain Google indexes, not www
+    expect(result[0]?.url).toBe('https://glenview-ultimate.org/');
+    expect(result.every((entry) => entry.url.startsWith('https://glenview-ultimate.org/'))).toBe(true);
   });
 
   it('trims trailing slashes from site URL', async () => {
