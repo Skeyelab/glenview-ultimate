@@ -79,7 +79,7 @@ describe('SchedulePage (integration)', () => {
     // gets Apple/Google calendar apps to offer live subscription rather than
     // a one-time import dialog.
     const link = screen.getByRole('link', { name: /subscribe to calendar/i })
-    expect(link).toHaveAttribute('href', 'webcal://www.glenview-ultimate.org/schedule.ics')
+    expect(link).toHaveAttribute('href', 'webcal://glenview-ultimate.org/schedule.ics')
 
     const pattern = screen.getByText(/Practices are Tuesdays/i)
     // DOCUMENT_POSITION_FOLLOWING (4): the link comes after the pattern line.

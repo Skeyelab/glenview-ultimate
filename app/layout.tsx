@@ -5,6 +5,7 @@ import "./globals.css";
 import { Navbar } from "@/components/navbar/navbar";
 import { Footer } from "@/components/footer";
 import { getNavLinks } from "@/components/navbar/get-nav-links";
+import { getSiteUrl } from "@/lib/site-url";
 
 const lexend = Lexend({
   weight: ["400", "500", "600", "700"],
@@ -14,6 +15,7 @@ const lexend = Lexend({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: process.env.NEXT_PUBLIC_SITE_NAME ?? "Glenview Ultimate",
   description: "Youth Ultimate Frisbee in Glenview, IL",
 };

@@ -5,6 +5,7 @@ import { ScheduleHeader } from "@/components/schedule/schedule-header";
 import { UpcomingEventsCard } from "@/components/schedule/upcoming-events-card";
 import { SeasonTimeline } from "@/components/schedule/season-timeline";
 import { SeasonCalendar } from "@/components/schedule/season-calendar";
+import { getSiteUrl } from "@/lib/site-url";
 
 export const dynamic = 'force-dynamic'; // @NextJS
 
@@ -25,10 +26,10 @@ export default async function SchedulePage(): Promise<React.JSX.Element> {
   // behind a <details> disclosure rather than disappearing outright.
   const { future: futureEvents, past: pastEvents } = partitionByDate(events);
   const practicePattern = describePracticePattern(futureEvents);
-  // Same fallback pattern as app/sitemap.ts. webcal:// rather than https://:
+  // Same origin as app/sitemap.ts (lib/site-url). webcal:// rather than https://:
   // that scheme is what gets Apple/Google Calendar to offer a live
   // subscription instead of a one-time "Add Event" import dialog.
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.glenview-ultimate.org").replace(/\/+$/, "");
+  const baseUrl = getSiteUrl();
   const subscribeHref = `webcal://${baseUrl.replace(/^https?:\/\//, "")}/schedule.ics`;
   const futureMonthlyGroups = groupEventsByMonth(futureEvents);
   const pastMonthlyGroups = groupEventsByMonth(pastEvents);
