@@ -6,7 +6,7 @@ import { Navbar } from "@/components/navbar/navbar";
 import { Footer } from "@/components/footer";
 import { getNavLinks } from "@/components/navbar/get-nav-links";
 import { getSiteUrl } from "@/lib/site-url";
-import { POSTHOG_KEY, posthogInitScript } from "@/lib/posthog";
+import { posthogInitScript } from "@/lib/posthog";
 
 const lexend = Lexend({
   weight: ["400", "500", "600", "700"],
@@ -33,7 +33,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           strategy="afterInteractive"
         />
         <Script id="posthog-init" strategy="afterInteractive">
-          {posthogInitScript(POSTHOG_KEY)}
+          {posthogInitScript()}
         </Script>
         <a href="#main-content" className="skip-link">Skip to content</a>
         <header className="border-b border-white/20">
