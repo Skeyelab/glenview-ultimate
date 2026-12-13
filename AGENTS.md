@@ -208,10 +208,15 @@ Directus Visual Editing (`@directus/visual-editing`) activates only when `?visua
 
 ### No automatic Claude review on PRs
 
-`claude-code-review.yml`, which reviewed every pull request, was removed on 2026-12-13: a weekly job on hermes opens
-search PRs here written by an unattended agent, and that text shouldn't reach a reviewer holding a token. `claude.yml`
-(answers `@claude` mentions) stays. `claude-code-action` refuses to run when a PR changes `.github/workflows/` and
-still reports the check as passing, so a green check on a workflow change proves nothing.
+`claude-code-review.yml`, which reviewed every pull request, was removed on
+2026-12-13. A weekly job on hermes now opens small PRs here (page metadata, the
+sitemap and robots.txt) written by an unattended agent, and that text shouldn't
+reach a reviewer holding a Claude token. `claude.yml`, which answers `@claude`
+mentions, stays.
+
+When `@claude` is asked about a PR that changes `.github/workflows/`,
+`claude-code-action` refuses to run and still reports success, so its green
+check there proves nothing.
 
 ### The claude workflow authenticates with a subscription token
 
