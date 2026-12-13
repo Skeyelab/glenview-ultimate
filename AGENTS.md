@@ -206,20 +206,21 @@ Directus Visual Editing (`@directus/visual-editing`) activates only when `?visua
 
 ---
 
-### claude-review silently skips when a PR edits its own workflow
+### No automatic Claude review on PRs
 
-`claude-code-action` refuses to run when the PR changes `.github/workflows/`,
-logging `Skipping action due to workflow validation` — and then **reports the
-check as passing**. A `claude-review` that completes in ~10 seconds did not
-review anything; a real review takes minutes.
+`claude-code-review.yml`, which reviewed every pull request, was removed on
+2026-12-13. A weekly job on hermes now opens small PRs here (page metadata, the
+sitemap and robots.txt) written by an unattended agent, and that text shouldn't
+reach a reviewer holding a Claude token. `claude.yml`, which answers `@claude`
+mentions, stays.
 
-This matters when changing the workflow itself: the green check on that PR
-proves nothing, and the change can only be verified from a later PR that leaves
-the workflow alone.
+When `@claude` is asked about a PR that changes `.github/workflows/`,
+`claude-code-action` refuses to run and still reports success, so its green
+check there proves nothing.
 
-### The claude workflows authenticate with a subscription token
+### The claude workflow authenticates with a subscription token
 
-Both `claude-code-review.yml` and `claude.yml` use
+`claude.yml` uses
 `claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}`, which draws
 on a Claude subscription rather than billing Anthropic API usage. Generate it
 with `claude setup-token`.
@@ -238,9 +239,8 @@ the secret is empty.
 ### Dependabot runs cannot see Actions secrets
 
 Dependabot-triggered workflows read from a separate secret store, so
-`secrets.*` resolve empty and the review job fails in seconds. `claude-review`
-is skipped for `dependabot[bot]` for that reason — see
-`.github/workflows/claude-code-review.yml`.
+`secrets.*` resolve empty. A workflow that needs a secret must skip
+`dependabot[bot]` or it fails in seconds on every version bump.
 
 ---
 

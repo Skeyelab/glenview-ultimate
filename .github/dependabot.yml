@@ -39,7 +39,7 @@ updates:
   # ---------------------------------------------------------------------------
   # GitHub Actions
   #
-  # ci.yml, claude-code-review.yml and claude.yml pin third-party actions. These
+  # ci.yml and claude.yml pin third-party actions. These
   # never conflict with each other, so one grouped PR is purely to keep the
   # queue short.
   # ---------------------------------------------------------------------------
