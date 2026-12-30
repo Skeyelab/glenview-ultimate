@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import { getSchedule } from "@/lib/directus";
 import { selectUpcomingEvents, groupEventsByMonth, describePracticePattern, partitionByDate } from "@/lib/schedule-utils";
 import { ScheduleHeader } from "@/components/schedule/schedule-header";
@@ -8,6 +9,11 @@ import { SeasonCalendar } from "@/components/schedule/season-calendar";
 import { getSiteUrl } from "@/lib/site-url";
 
 export const dynamic = 'force-dynamic'; // @NextJS
+
+export const metadata: Metadata = {
+  title: "Practice and Tournament Schedule",
+  description: "Practices, tournaments and game days for Glenview Ultimate, the youth ultimate frisbee club in Glenview, IL. Subscribe to add them to your calendar.",
+};
 
 export default async function SchedulePage(): Promise<React.JSX.Element> {
   const schedule = await getSchedule();

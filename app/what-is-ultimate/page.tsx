@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import { getWhatIsUltimate, getWhatIsUltimateVideos } from "@/lib/directus";
 import { WhatIsUltimateHeader } from "@/components/what-is-ultimate/what-is-ultimate-header";
 import { DescriptionSection } from "@/components/what-is-ultimate/description-section";
@@ -6,6 +7,11 @@ import { VideoGrid, type VideoItem } from "@/components/what-is-ultimate/video-g
 import { DESCRIPTION_PARAGRAPHS } from "@/lib/constants";
 
 export const dynamic = 'force-dynamic'; // @NextJS
+
+export const metadata: Metadata = {
+  title: "What Is Ultimate Frisbee?",
+  description: "Ultimate is a fun, fast-paced, non-contact team sport with elements of soccer, football and basketball. There are no referees.",
+};
 
 export default async function WhatIsUltimatePage(): Promise<React.JSX.Element> {
   const [whatIsUltimate, videos] = await Promise.all([

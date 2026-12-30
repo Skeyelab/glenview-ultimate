@@ -15,10 +15,17 @@ const lexend = Lexend({
   variable: "--font-lexend",
 });
 
+const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME ?? "Glenview Ultimate";
+
+// The home page uses these as they are; every other page sets its own title and description.
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: process.env.NEXT_PUBLIC_SITE_NAME ?? "Glenview Ultimate",
-  description: "Youth Ultimate Frisbee in Glenview, IL",
+  title: {
+    default: `${SITE_NAME}: Youth Ultimate Frisbee in Glenview, IL`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description:
+    "The Glenview Ultimate Frisbee Club is a community based, parent run youth sports program in Glenview, Illinois. We teach the basics.",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }): Promise<React.JSX.Element> {
