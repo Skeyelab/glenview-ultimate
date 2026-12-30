@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import { getShopItems } from "@/lib/directus";
 import { SHOP_STORE_URL } from "@/lib/constants";
 import { PageHeader } from "@/components/ui/page-header";
@@ -6,6 +7,11 @@ import { Button } from "@/components/ui/button";
 import { ShopItemCard } from "@/components/shop/shop-item-card";
 
 export const dynamic = 'force-dynamic'; // @NextJS
+
+export const metadata: Metadata = {
+  title: "Shop Team Gear",
+  description: "Glenview Ultimate gear. Orders are handled by Custom Ink and every purchase supports the club.",
+};
 
 export default async function ShopPage(): Promise<React.JSX.Element> {
   const items = await getShopItems();

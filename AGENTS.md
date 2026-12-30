@@ -294,7 +294,7 @@ Always use `safeParseDate` from `lib/date-utils` — raw `new Date(isoString)` i
 | `DIRECTUS_URL` | Server-only. Required for CMS reads. |
 | `DIRECTUS_STATIC_TOKEN` | Server-only. Must have create permission on Registrations. |
 | `NEXT_PUBLIC_DIRECTUS_URL` | Client-side asset base (used by visual editing). |
-| `NEXT_PUBLIC_SITE_NAME` | Page `<title>`. Defaults to "Glenview Ultimate". |
+| `NEXT_PUBLIC_SITE_NAME` | Site name in every page `<title>`. Defaults to "Glenview Ultimate". |
 | `REVALIDATE_SECRET` | Webhook auth for `/api/revalidate`. |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile (registration form). |
 | `TURNSTILE_SECRET_KEY` | Turnstile server-side verification. |
